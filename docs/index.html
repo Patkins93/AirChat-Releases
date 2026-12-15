@@ -1,258 +1,94 @@
 <!doctype html>
 <html lang="ru">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="color-scheme" content="dark light" />
-    <title>AirChat — Public Releases</title>
-    <meta
-      name="description"
-      content="Публичная витрина релизов AirChat (без исходного кода)."
-    />
-    <style>
-      :root {
-        --bg: #0b1020;
-        --panel: rgba(255, 255, 255, 0.06);
-        --panel2: rgba(255, 255, 255, 0.08);
-        --text: rgba(255, 255, 255, 0.92);
-        --muted: rgba(255, 255, 255, 0.68);
-        --border: rgba(255, 255, 255, 0.12);
-        --accent: #7c5cff;
-        --accent2: #27d2ff;
-        --ok: #2dd4bf;
-      }
-      @media (prefers-color-scheme: light) {
-        :root {
-          --bg: #f7f8ff;
-          --panel: rgba(20, 26, 61, 0.06);
-          --panel2: rgba(20, 26, 61, 0.08);
-          --text: rgba(12, 14, 28, 0.92);
-          --muted: rgba(12, 14, 28, 0.68);
-          --border: rgba(12, 14, 28, 0.12);
-        }
-      }
-      * { box-sizing: border-box; }
-      html, body { height: 100%; }
-      body {
-        margin: 0;
-        font: 16px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text",
-          "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, system-ui,
-          "Apple Color Emoji", "Segoe UI Emoji";
-        color: var(--text);
-        background:
-          radial-gradient(900px 600px at 10% 10%, rgba(124, 92, 255, 0.28), transparent 60%),
-          radial-gradient(900px 600px at 90% 20%, rgba(39, 210, 255, 0.18), transparent 60%),
-          radial-gradient(900px 600px at 50% 90%, rgba(45, 212, 191, 0.14), transparent 60%),
-          var(--bg);
-      }
-      a { color: inherit; text-decoration: none; }
-      a:hover { text-decoration: underline; }
-      .wrap { max-width: 1080px; padding: 28px 20px 56px; margin: 0 auto; }
-      .top {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-      }
-      .brand {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        padding: 10px 12px;
-        border: 1px solid var(--border);
-        background: var(--panel);
-        border-radius: 14px;
-        backdrop-filter: blur(10px);
-      }
-      .logo {
-        width: 38px;
-        height: 38px;
-        border-radius: 12px;
-        background: linear-gradient(135deg, var(--accent), var(--accent2));
-        box-shadow: 0 12px 30px rgba(0,0,0,0.28);
-      }
-      .title { display: grid; gap: 2px; }
-      .title b { font-size: 14px; letter-spacing: 0.2px; }
-      .title span { font-size: 12px; color: var(--muted); }
-      .nav {
-        display: flex;
-        gap: 10px;
-        flex-wrap: wrap;
-        justify-content: flex-end;
-      }
-      .btn {
-        border: 1px solid var(--border);
-        background: var(--panel);
-        padding: 10px 12px;
-        border-radius: 12px;
-        transition: transform 120ms ease, background 120ms ease;
-        backdrop-filter: blur(10px);
-      }
-      .btn.primary {
-        border-color: rgba(124, 92, 255, 0.55);
-        background: linear-gradient(135deg, rgba(124, 92, 255, 0.22), rgba(39, 210, 255, 0.14));
-      }
-      .btn:hover { transform: translateY(-1px); background: var(--panel2); text-decoration: none; }
-      .hero {
-        margin-top: 26px;
-        padding: 22px;
-        border: 1px solid var(--border);
-        background: var(--panel);
-        border-radius: 20px;
-        display: grid;
-        grid-template-columns: 1.2fr 0.8fr;
-        gap: 18px;
-        align-items: center;
-        backdrop-filter: blur(10px);
-      }
-      @media (max-width: 900px) {
-        .hero { grid-template-columns: 1fr; }
-      }
-      h1 {
-        margin: 0;
-        font-size: 34px;
-        line-height: 1.15;
-        letter-spacing: -0.3px;
-      }
-      .sub {
-        margin-top: 10px;
-        color: var(--muted);
-        max-width: 58ch;
-      }
-      .chips { margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap; }
-      .chip {
-        padding: 7px 10px;
-        border-radius: 999px;
-        border: 1px solid var(--border);
-        background: rgba(255,255,255,0.04);
-        font-size: 13px;
-        color: var(--muted);
-      }
-      .grid {
-        margin-top: 18px;
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 12px;
-      }
-      @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
-      .card {
-        border: 1px solid var(--border);
-        background: var(--panel);
-        border-radius: 16px;
-        padding: 14px;
-        backdrop-filter: blur(10px);
-      }
-      .card b { display: block; margin-bottom: 6px; }
-      .card p { margin: 0; color: var(--muted); font-size: 14px; }
-      .right {
-        border-radius: 18px;
-        border: 1px solid var(--border);
-        background: rgba(0,0,0,0.10);
-        padding: 14px;
-      }
-      .right .k { font-size: 12px; color: var(--muted); }
-      .right .v { font-size: 22px; font-weight: 700; margin-top: 4px; }
-      .right .note { margin-top: 10px; font-size: 13px; color: var(--muted); }
-      .img {
-        margin-top: 16px;
-        border: 1px solid var(--border);
-        background: rgba(255,255,255,0.04);
-        border-radius: 18px;
-        overflow: hidden;
-      }
-      .img img { display: block; width: 100%; height: auto; }
-      footer {
-        margin-top: 22px;
-        color: var(--muted);
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 10px;
-        font-size: 13px;
-      }
-      .sep { opacity: 0.6; padding: 0 8px; }
-    </style>
-  </head>
-  <body>
-    <div class="wrap">
-      <div class="top">
-        <div class="brand" aria-label="AirChat">
-          <div class="logo" aria-hidden="true"></div>
-          <div class="title">
-            <b>AirChat</b>
-            <span>Public Releases • без исходного кода</span>
-          </div>
-        </div>
-
-        <div class="nav" role="navigation" aria-label="Links">
-          <a class="btn" href="https://apps.apple.com/ru/app/airchat/id6753952793">App Store</a>
-          <a class="btn primary" href="https://github.com/Patkins93/AirChat-Releases/releases">Releases</a>
-          <a class="btn" href="https://github.com/Patkins93/AirChat/releases">Release notes</a>
-          <a class="btn" href="https://github.com/Patkins93/AirChat-Releases/blob/main/PRIVACY.md">Privacy</a>
-          <a class="btn" href="https://github.com/Patkins93/AirChat-Releases/blob/main/SUPPORT.md">Support</a>
-        </div>
-      </div>
-
-      <section class="hero">
-        <div>
-          <h1>Офлайн‑чат поблизости<br />по локальной mesh‑сети</h1>
-          <div class="sub">
-            Эта страница — публичная витрина релизов. Исходный код остаётся приватным.
-          </div>
-
-          <div class="chips" aria-label="Highlights">
-            <span class="chip">BLE / Local Network</span>
-            <span class="chip">Private messages (encrypted)</span>
-            <span class="chip">ACK + дедупликация</span>
-            <span class="chip">iOS</span>
-          </div>
-
-          <div class="grid" aria-label="Features">
-            <div class="card">
-              <b>Локально‑первый</b>
-              <p>Работает без интернета в окружении устройств поблизости.</p>
-            </div>
-            <div class="card">
-              <b>Приватность</b>
-              <p>Приватные сообщения шифруются; релейные узлы не расшифровывают payload.</p>
-            </div>
-            <div class="card">
-              <b>Надёжность</b>
-              <p>Подтверждения доставки (ACK) и защита от дубликатов.</p>
-            </div>
-          </div>
-        </div>
-
-        <aside class="right" aria-label="Release">
-          <div class="k">Последний релиз</div>
-          <div class="v">v1.2.0</div>
-          <div class="note">
-            Установка: App Store / TestFlight (по приглашению).<br />
-            Подробности — в релизах и release notes.
-          </div>
-          <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
-            <a class="btn" href="https://apps.apple.com/ru/app/airchat/id6753952793">App Store</a>
-            <a class="btn primary" href="https://github.com/Patkins93/AirChat-Releases/releases/tag/v1.2.0">Открыть релиз</a>
-            <a class="btn" href="https://github.com/Patkins93/AirChat/releases/tag/v1.2.0">Release notes</a>
-          </div>
-        </aside>
-      </section>
-
-      <div class="img" aria-label="Screenshot">
-        <img src="./sim_screenshot.svg" alt="Скриншот AirChat (симулятор)" />
-      </div>
-
-      <footer>
-        <div>
-          <span>© 2026 AirChat</span><span class="sep">•</span>
-          <span>All rights reserved</span>
-        </div>
-        <div>
-          <a href="https://github.com/Patkins93/AirChat-Releases">GitHub</a>
-        </div>
-      </footer>
-    </div>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="AirChat Offline: переписывайтесь с попутчиками по Bluetooth, даже если в самолёте нет интернета.">
+<meta name="theme-color" content="#091426">
+<meta property="og:title" content="AirChat Offline — чат в самолёте без интернета">
+<meta property="og:description" content="В одном самолёте. В разных рядах. Переписывайтесь по Bluetooth.">
+<meta property="og:image" content="https://patkins93.github.io/AirChat-Releases/assets/airchat-midnight.jpg">
+<title>AirChat Offline · Чат в самолёте без интернета</title>
+<style>
+:root{color-scheme:dark;--bg:#091426;--surface:#102036;--line:#263c56;--fg:#f0f7ff;--muted:#b0c2d5;--accent:#a9e3ff;--gold:#ffcc9e;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.58 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:inherit;text-underline-offset:.2em}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:5px;border-radius:4px}
+.wrap{width:min(1060px,100% - 48px);margin-inline:auto}
+.top,.footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.top{min-height:77px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.brand{font-weight:750;letter-spacing:-.03em;text-decoration:none}
+.tag{color:var(--gold);font-size:.77rem;letter-spacing:.13em;text-transform:uppercase;font-weight:650}
+.top nav,.footer nav{display:flex;gap:20px;flex-wrap:wrap;color:var(--muted);font-size:.9rem}
+.hero{background:#0b1c34;border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.hero img{display:block;width:100%;height:auto;aspect-ratio:1320/566;object-fit:cover}
+.lead{padding:clamp(23px,5vw,54px);max-width:760px}
+h1,h2,.step h3{margin:0;font-weight:750;letter-spacing:-.04em}
+h1{font-size:clamp(2rem,5.6vw,4.35rem);line-height:1.04;margin:.25em 0}
+.lead p{color:var(--muted);max-width:40rem;margin:.9rem 0 1.4rem}
+.links{display:flex;gap:12px;flex-wrap:wrap}
+.button{border-radius:10px;border:1px solid var(--line);padding:.62em 1em;text-decoration:none;font-weight:700}
+.button.primary{background:var(--accent);border-color:transparent;color:#071523}
+.button:hover,.top a:hover,.footer a:hover{text-decoration:underline}
+.section{margin:clamp(28px,6vw,66px) 0}
+h2{font-size:clamp(1.45rem,3vw,2.1rem);margin-bottom:.75rem}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.step{padding:17px;border-radius:15px;background:var(--surface);border:1px solid var(--line)}
+.step small{color:var(--gold);font-weight:700;letter-spacing:.08em}
+.step h3{font-size:1.09rem;margin:.25rem 0}
+.step p,.note{color:var(--muted);margin:0}
+.note{font-size:.9rem;margin-top:1rem}
+.en{border-top:1px solid var(--line);padding-top:20px}
+.en p{color:var(--muted);max-width:52rem}
+.footer{border-top:1px solid var(--line);padding:20px 0 35px;color:var(--muted);font-size:.88rem}
+@media(max-width:680px){.wrap{width:calc(100% - 32px)}.grid{grid-template-columns:1fr}.top nav,.footer nav{gap:12px}}
+</style>
+</head>
+<body>
+<header class="wrap top">
+<a class="brand" href="./">AirChat Offline</a>
+<nav aria-label="Навигация">
+<a href="#start">Как начать</a>
+<a href="https://github.com/Patkins93/AirChat-Releases/releases">Релизы</a>
+<a href="#en" lang="en">English</a>
+</nav>
+</header>
+<main class="wrap">
+<section class="hero" aria-labelledby="headline">
+<img src="assets/airchat-midnight.jpg" width="1320" height="566" alt="Знак AirChat в иллюминаторе самолёта на закате">
+<div class="lead">
+<span class="tag">Bluetooth · iPhone и iPad</span>
+<h1 id="headline">В одном самолёте.<br>В разных рядах.</h1>
+<p>Переписывайтесь с попутчиками без бортового интернета. Отправьте «Встретимся у выдачи багажа», фото из иллюминатора или голосовое.</p>
+<div class="links">
+<a class="button primary" href="https://apps.apple.com/app/airchat-offline/id6753952793">Скачать в App Store</a>
+<a class="button" href="https://github.com/Patkins93/AirChat-Releases/releases">Что нового</a>
+</div>
+</div>
+</section>
+<section class="section" id="start" aria-labelledby="steps">
+<h2 id="steps">Как начать</h2>
+<div class="grid">
+<article class="step"><small>01</small><h3>Скачайте до вылета</h3><p>Установите AirChat на оба устройства, пока есть интернет.</p></article>
+<article class="step"><small>02</small><h3>Включите Bluetooth</h3><p>Откройте приложение и разрешите поиск устройств поблизости.</p></article>
+<article class="step"><small>03</small><h3>Найдите друг друга</h3><p>Выберите попутчика в «Рядом» и начните переписку. Аккаунт не нужен.</p></article>
+</div>
+<p class="note">Связь зависит от расстояния и настроек устройств. Используйте Bluetooth только по правилам авиакомпании и указаниям экипажа.</p>
+</section>
+<section class="section en" id="en" lang="en" aria-labelledby="english">
+<h2 id="english">Same flight. Different rows.</h2>
+<p>Install AirChat on both devices before takeoff. Turn on Bluetooth and find each other nearby to send messages, photos or voice notes without cabin Wi-Fi.</p>
+<a href="https://apps.apple.com/app/airchat-offline/id6753952793">Download on the App Store</a>
+</section>
+</main>
+<footer class="wrap footer">
+<span>AirChat Offline · Публичная витрина. Исходный код приложения закрыт.</span>
+<nav aria-label="Сведения о приложении">
+<a href="https://airchat.gvishiani.ru/">Сайт</a>
+<a href="https://patkins93.github.io/airchat-privacy/privacy.html">Конфиденциальность</a>
+<a href="mailto:info@gvishiani.ru">Поддержка</a>
+</nav>
+</footer>
+</body>
 </html>
-

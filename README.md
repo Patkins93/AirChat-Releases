@@ -1,34 +1,23 @@
-# AirChat — Public Releases
+<p align="center">
+  <img src="docs/assets/airchat-midnight.jpg" alt="The AirChat wing and chat bubble in an airplane window at dusk" width="100%">
+</p>
 
-[![Latest Release](https://img.shields.io/github/v/release/Patkins93/AirChat-Releases?display_name=tag&sort=semver)](https://github.com/Patkins93/AirChat-Releases/releases)
-[![Release Notes](https://img.shields.io/badge/release%20notes-AirChat-blue)](https://github.com/Patkins93/AirChat/releases)
+<h1 align="center">AirChat Offline</h1>
+<p align="center"><strong>Chat from different rows, without cabin Wi-Fi.</strong></p>
+<p align="center">
+  <a href="https://apps.apple.com/app/airchat-offline/id6753952793"><strong>Download on the App Store</strong></a>
+  · <a href="https://airchat.gvishiani.ru/">Website</a>
+  · <a href="https://github.com/Patkins93/AirChat-Releases/releases">Release notes</a>
+</p>
 
-Это публичная витрина релизов **AirChat**. Здесь **нет исходного кода** и не публикуются приватные материалы разработки.
+Install AirChat on both devices **before takeoff**. With Bluetooth on, find each other nearby and trade messages, photos or voice notes without relying on an internet connection. No account is needed to start. Devices need to be within range; use Bluetooth only when airline rules permit it.
 
-## Скачать / Установить
-- App Store: https://apps.apple.com/ru/app/airchat/id6753952793
-- TestFlight: (по приглашению)
-- IPA: (по запросу / внутреннее тестирование)
+### По-русски
 
-## Релизы
-- Последний: **v1.2.0**
-  - Release notes (private repo): https://github.com/Patkins93/AirChat/releases/tag/v1.2.0
+**Вас рассадили в разные ряды?** Установите AirChat на оба устройства до вылета. Включите Bluetooth, найдите друг друга в «Рядом» и переписывайтесь без бортового интернета. Можно отправить фото или голосовое. Регистрация не нужна.
 
-## Что это за приложение
-- Офлайн‑чат поблизости (локальная mesh‑сеть).
-- Приватные сообщения с шифрованием.
-- Надёжная доставка: ACK/подтверждения, дедупликация.
+### Support
 
-## Скриншоты
-- Снимок симулятора: `docs/sim_screenshot.svg`
-- Лендинг: GitHub Pages (см. ниже)
+[Privacy policy](https://patkins93.github.io/airchat-privacy/privacy.html) · [Contact support](mailto:info@gvishiani.ru)
 
-## Документы
-- Privacy: `PRIVACY.md`
-- Support: `SUPPORT.md`
-
-## GitHub Pages
-Этот репозиторий можно открыть как лендинг через GitHub Pages (папка `docs/`).
-
-## Лицензия
-- Все права защищены. Использование/распространение — только с письменного разрешения владельца.
+This public repository is for product information and release notes. The AirChat application source is not published here.
